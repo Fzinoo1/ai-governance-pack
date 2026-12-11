@@ -1,0 +1,13 @@
+risk_id,use_case,risk,cause,likelihood,impact,controls,residual_likelihood,residual_impact,owner
+R01,UC-01,Assistant gives an answer that contradicts current policy,Source page out of date or answer not grounded in it,3,2,C04;C05,2,2,Head of Operations
+R02,UC-02,Meeting summary records something that was not said or agreed,Model error on names or decisions,3,3,C04;C08;C09,2,2,Chief of Staff
+R03,UC-02,Sensitive discussion about a colleague is summarised and shared widely,Summary sent to the full invite list by default,2,4,C06;C08;C11,1,4,Chief of Staff
+R04,UC-03,Draft contains a wrong regulatory statement that a reviewer misses,Reviewer trusts a fluent draft and skims it,3,4,C07;C08;C09;C10,2,3,Head of Compliance
+R05,UC-03,Client details from one case appear in a draft for another,Retrieval pulls the wrong case file,2,4,C06;C07;C09,1,4,Head of Compliance
+R06,UC-04,Reply reads as personal investment advice the adviser did not intend to give,Model fills a gap with a recommendation,3,4,C07;C08;C11,2,3,Head of Client Services
+R07,UC-04,Reply quotes a wrong figure from the client's account,Figure invented or taken from the wrong period,3,4,C07;C08;C09,2,3,Head of Client Services
+R08,UC-05,A mismatch on an identity document is missed and a client is onboarded wrongly,Analyst relies on the tool and stops checking the documents,3,5,C07;C08;C13;C14;C15,2,4,Head of Onboarding
+R09,UC-05,Checks are less accurate for some document types or name formats,Test set does not cover them,3,4,C12;C14;C15;C18,2,3,Head of Onboarding
+R10,UC-06,Chatbot gives a client wrong information about their account,No human reads the answer before the client does,4,4,C07;C14;C15;C16;C17,2,4,Head of Digital
+R11,UC-06,A client is manipulated or the chatbot is made to reveal another client's data,Prompt injection or weak access checks,2,5,C12;C13;C14;C15,1,5,Head of Digital
+R12,UC-08,Ranking disadvantages candidates on grounds unrelated to the role,Bias in the model or in the role description,3,5,C12;C13;C14;C16;C18,2,4,Head of People

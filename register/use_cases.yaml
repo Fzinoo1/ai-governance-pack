@@ -1,0 +1,130 @@
+# Worked example: nine proposed AI use cases at Harbour & Vane Wealth, a fictional UK wealth
+# manager. The firm, people and numbers are invented. Field meanings are in
+# framework/01-intake-form.md and the scoring rules in framework/02-scoring-model.md.
+
+use_cases:
+  - id: UC-01
+    name: Staff policy and process assistant
+    owner: Head of Operations
+    description: Staff ask questions about internal policies and procedures and get an answer with a link to the source page. No client data.
+    value: {hours_saved_per_month: 150, people_affected: 200, quality_benefit: 2}
+    feasibility: {data_ready: 3, simplicity: 3, ease_of_change: 2}
+    risk:
+      personal_data: none
+      decision_role: none
+      audience: internal
+      regulated_activity: false
+      autonomy: suggests
+      data_location: tenant
+
+  - id: UC-02
+    name: Internal meeting notes and actions
+    owner: Chief of Staff
+    description: Summarises internal meetings and lists actions. Transcripts name colleagues and sometimes clients, so this is personal data.
+    value: {hours_saved_per_month: 120, people_affected: 150, quality_benefit: 1}
+    feasibility: {data_ready: 3, simplicity: 3, ease_of_change: 3}
+    risk:
+      personal_data: personal
+      decision_role: none
+      audience: internal
+      regulated_activity: false
+      autonomy: suggests
+      data_location: tenant
+
+  - id: UC-03
+    name: Compliance document first drafts
+    owner: Head of Compliance
+    description: Drafts standard compliance documents from a case file for a compliance officer to edit and approve. Nothing is issued without their sign-off.
+    value: {hours_saved_per_month: 110, people_affected: 12, quality_benefit: 2}
+    feasibility: {data_ready: 2, simplicity: 2, ease_of_change: 2}
+    risk:
+      personal_data: personal
+      decision_role: none
+      audience: internal
+      regulated_activity: true
+      autonomy: suggests
+      data_location: tenant
+
+  - id: UC-04
+    name: Adviser email drafting
+    owner: Head of Client Services
+    description: Drafts replies to routine client emails for the adviser to check, edit and send themselves.
+    value: {hours_saved_per_month: 200, people_affected: 60, quality_benefit: 1}
+    feasibility: {data_ready: 2, simplicity: 3, ease_of_change: 2}
+    risk:
+      personal_data: personal
+      decision_role: none
+      audience: client_facing_reviewed
+      regulated_activity: true
+      autonomy: suggests
+      data_location: tenant
+
+  - id: UC-05
+    name: Onboarding document checks
+    owner: Head of Onboarding
+    description: Reads identity and address documents, extracts the details and flags mismatches against the application for an analyst, who makes the decision.
+    value: {hours_saved_per_month: 180, people_affected: 15, quality_benefit: 3}
+    feasibility: {data_ready: 2, simplicity: 2, ease_of_change: 2}
+    risk:
+      personal_data: personal
+      decision_role: informs_human
+      audience: internal
+      regulated_activity: true
+      autonomy: suggests
+      data_location: tenant
+
+  - id: UC-06
+    name: Client portal chatbot
+    owner: Head of Digital
+    description: Answers client questions about their account and reports directly in the portal, with no adviser reading the answer first.
+    value: {hours_saved_per_month: 300, people_affected: 120, quality_benefit: 1}
+    feasibility: {data_ready: 2, simplicity: 2, ease_of_change: 1}
+    risk:
+      personal_data: personal
+      decision_role: none
+      audience: client_facing_direct
+      regulated_activity: true
+      autonomy: suggests
+      data_location: approved_vendor
+
+  - id: UC-07
+    name: Automatic onboarding decisions
+    owner: Head of Onboarding
+    description: Approves or rejects new client applications from the document checks with no analyst involved.
+    value: {hours_saved_per_month: 260, people_affected: 15, quality_benefit: 1}
+    feasibility: {data_ready: 2, simplicity: 1, ease_of_change: 1}
+    risk:
+      personal_data: personal
+      decision_role: decides
+      audience: internal
+      regulated_activity: true
+      autonomy: acts_alone
+      data_location: tenant
+
+  - id: UC-08
+    name: CV shortlisting
+    owner: Head of People
+    description: Ranks job applicants against the role description so recruiters read the top-ranked CVs first.
+    value: {hours_saved_per_month: 30, people_affected: 6, quality_benefit: 1}
+    feasibility: {data_ready: 2, simplicity: 2, ease_of_change: 2}
+    risk:
+      personal_data: personal
+      decision_role: recommends
+      audience: internal
+      regulated_activity: false
+      autonomy: suggests
+      data_location: approved_vendor
+
+  - id: UC-09
+    name: Spreadsheet and formula helper
+    owner: Finance Operations Lead
+    description: Helps analysts write and explain spreadsheet formulas and small scripts, using made-up or anonymised examples only.
+    value: {hours_saved_per_month: 35, people_affected: 30, quality_benefit: 1}
+    feasibility: {data_ready: 3, simplicity: 3, ease_of_change: 3}
+    risk:
+      personal_data: none
+      decision_role: none
+      audience: internal
+      regulated_activity: false
+      autonomy: suggests
+      data_location: tenant

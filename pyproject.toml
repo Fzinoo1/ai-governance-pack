@@ -1,0 +1,30 @@
+[project]
+name = "ai-governance-pack"
+version = "0.1.0"
+description = "An operating model for deciding which AI use cases to build and how to control them, with a worked example."
+requires-python = ">=3.11"
+dependencies = ["pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/governance/score.py" = ["E501"]  # control wording must match the docs exactly
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
