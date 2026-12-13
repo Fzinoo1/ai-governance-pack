@@ -2,11 +2,11 @@
 
 An operating model for two questions every organisation adopting AI has to answer: **which use cases should we build, and what has to be true before each one goes live?**
 
-It has a framework (seven short documents), scoring rules written as tested code, and a worked example: nine proposed use cases at a fictional wealth manager, scored, tiered and given their controls.
+It has a framework (nine short documents), scoring rules written as tested code, and a worked example: nine proposed use cases at a fictional wealth manager, scored, tiered and given their controls, with a completed data protection impact assessment for one of them.
 
 ![CI](https://github.com/Fzinoo1/ai-governance-pack/actions/workflows/ci.yml/badge.svg)
 
-> **The worked example is invented.** "Harbour & Vane Wealth", its people and every number are made up. The legal notes were checked in December 2026 and are not legal advice.
+> **The worked example is invented.** "Harbour & Vane Wealth", its people and every number are made up. The legal notes were checked on 13 December 2026 and are not legal advice.
 
 ## The worked example
 
@@ -43,8 +43,11 @@ Three things the example is built to show:
 | [`framework/05-lifecycle-and-decision-rights.md`](framework/05-lifecycle-and-decision-rights.md) | Five stages, who decides at each gate, and when to re-score |
 | [`framework/06-acceptable-use-policy.md`](framework/06-acceptable-use-policy.md) | A one-page staff policy |
 | [`framework/07-standards-and-law.md`](framework/07-standards-and-law.md) | How it maps to NIST AI RMF, ISO/IEC 42001, UK GDPR, the FCA and the EU AI Act |
+| [`framework/08-supplier-assurance.md`](framework/08-supplier-assurance.md) | 12 questions for an AI model or service provider, the evidence for each, which answers block at each tier, and when to re-assess |
+| [`framework/09-monitoring-fairness-and-drift.md`](framework/09-monitoring-fairness-and-drift.md) | What is watched once a use case is live, starting thresholds, who owns each check, and what sends it back to be re-scored |
 | [`register/use_cases.yaml`](register/use_cases.yaml) | The nine intake forms |
 | [`register/risk_register.csv`](register/risk_register.csv) | 12 risks, scored before and after controls, each with an owner |
+| [`register/dpia-uc05-onboarding-document-checks.md`](register/dpia-uc05-onboarding-document-checks.md) | A completed DPIA for UC-05, following the ICO's seven steps |
 | [`src/governance/score.py`](src/governance/score.py) | The rules as code |
 
 ## Why the rules are code
@@ -54,10 +57,10 @@ A governance process people cannot predict gets worked around. Here every rule i
 ```bash
 pip install -e ".[dev]"
 python -m governance.build     # use_cases.yaml -> assessments, summary and chart
-pytest -q                      # 35 tests
+pytest -q                      # 65 tests
 ```
 
-The tests check each risk rule on its own, the score bands at their edges, and that the documents, the code and the risk register agree: every control in the code appears word for word in the controls document, and no risk leans on a control its use case is not required to have. CI rebuilds the register on every push and fails if the committed copy differs.
+The tests check each risk rule on its own, the score bands at their edges, and that the documents, the code and the risk register agree: every control in the code appears word for word in the controls document, no risk leans on a control its use case is not required to have, every control, risk and use case id in any document exists, and the UC-05 DPIA carries the same tier, decision and risk scores as the register. CI rebuilds the register on every push and fails if the committed copy differs.
 
 ## One deliberate choice
 
@@ -73,4 +76,7 @@ UK law has allowed solely automated significant decisions, with safeguards, sinc
 
 - Hours saved on the intake form are estimates, banded so a confident guess cannot dominate. Measure properly once something is live.
 - The thresholds and tiers are a reasonable starting point for a regulated firm, not a standard. A different firm would set them differently.
-- It does not cover model development, in-depth supplier due diligence or platform security testing.
+- Suppliers are covered by a checklist ([08](framework/08-supplier-assurance.md)): what they keep, where, what evidence backs it, and when to look again. It is not full due diligence. Financial standing, contract negotiation and audit rights are for procurement and legal.
+- The monitoring thresholds in [09](framework/09-monitoring-fairness-and-drift.md) are starting points to be replaced with figures from each pilot. The fairness screens are not legal tests.
+- The DPIA is one worked example for one use case. A real one depends on the firm's own facts and its DPO.
+- It does not cover model development or platform security testing.

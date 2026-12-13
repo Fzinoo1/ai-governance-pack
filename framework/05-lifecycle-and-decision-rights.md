@@ -1,6 +1,6 @@
 # 5. Lifecycle and decision rights
 
-Five stages. Each has one gate and one person or group who decides.
+Five stages. Each has one gate and one person or group who decides. What is watched from the pilot onwards, and by whom, is in [09](09-monitoring-fairness-and-drift.md). Suppliers are checked against [08](08-supplier-assurance.md) before they are approved.
 
 | Stage | What happens | Gate to pass | Who decides |
 |---|---|---|---|

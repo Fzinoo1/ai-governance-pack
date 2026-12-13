@@ -34,3 +34,5 @@ The DPO owns the assessment. The project supplies the facts:
 - What people are told, and how they exercise their rights
 - The risks to people (not to the firm) and what reduces each one
 - Who reviewed the output during testing and what they found
+
+A completed example for UC-05, following the ICO's seven steps, is in [`register/dpia-uc05-onboarding-document-checks.md`](../register/dpia-uc05-onboarding-document-checks.md).
